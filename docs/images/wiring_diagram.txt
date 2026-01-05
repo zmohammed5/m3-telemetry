@@ -1,0 +1,192 @@
+BMW M3 DATA ACQUISITION SYSTEM - WIRING DIAGRAM
+================================================
+
+RASPBERRY PI 4 GPIO PINOUT (Physical Pin Numbers)
+==================================================
+
+        3.3V (1) (2) 5V ──────────────────┐ Power Supply
+    GPIO 2 - I2C SDA (3) (4) 5V           │ 5V 3A adapter
+    GPIO 3 - I2C SCL (5) (6) GND ─────────┤
+           GPIO 4 (7) (8) GPIO 14 (TXD) ──┤ GPS NEO-6M
+              GND (9) (10) GPIO 15 (RXD) ─┤
+       GPIO 17 (11) (12) GPIO 18          │
+       GPIO 27 (13) (14) GND              │
+       GPIO 22 (15) (16) GPIO 23          │
+            3.3V (17) (18) GPIO 24        │
+       GPIO 10 (19) (20) GND              │
+        GPIO 9 (21) (22) GPIO 25          │
+       GPIO 11 (23) (24) GPIO 8           │
+              GND (25) (26) GPIO 7        │
+    ID_SD (0) (27) (28) ID_SC (1)         │
+        GPIO 5 (29) (30) GND              │
+        GPIO 6 (31) (32) GPIO 12          │
+       GPIO 13 (33) (34) GND              │
+       GPIO 19 (35) (36) GPIO 16          │
+       GPIO 26 (37) (38) GPIO 20          │
+              GND (39) (40) GPIO 21        │
+                                          │
+                                          │
+┌─────────────────────────────────────────┘
+│
+│ MPU6050 ACCELEROMETER (I2C)
+├─────────────────────────────────────────────
+│ VCC  → Pin 1  (3.3V)
+│ GND  → Pin 6  (GND)
+│ SCL  → Pin 5  (GPIO 3 - I2C SCL)
+│ SDA  → Pin 3  (GPIO 2 - I2C SDA)
+│ INT  → Not Connected
+│ AD0  → GND (I2C Address 0x68)
+│
+│
+│ NEO-6M GPS MODULE (UART)
+├─────────────────────────────────────────────
+│ VCC  → Pin 2  (5V)
+│ GND  → Pin 6  (GND)
+│ TX   → Pin 10 (GPIO 15 - RXD)
+│ RX   → Pin 8  (GPIO 14 - TXD)
+│
+│
+│ DS18B20 TEMPERATURE SENSORS (1-Wire)
+├─────────────────────────────────────────────
+│ Pin 7 (GPIO 4) - 1-Wire Data Bus
+│
+│ Sensor 1 (Oil Temperature):
+│   VCC  → Pin 1  (3.3V)
+│   DATA → Pin 7  (GPIO 4) with 4.7kΩ pull-up
+│   GND  → Pin 9  (GND)
+│
+│ Sensor 2 (Water Temperature):
+│   VCC  → Pin 1  (3.3V)
+│   DATA → Pin 7  (GPIO 4) [parallel]
+│   GND  → Pin 9  (GND)
+│
+│ Sensor 3 (Intake Temperature):
+│   VCC  → Pin 1  (3.3V)
+│   DATA → Pin 7  (GPIO 4) [parallel]
+│   GND  → Pin 9  (GND)
+│
+│ Sensor 4 (Diff Temperature):
+│   VCC  → Pin 1  (3.3V)
+│   DATA → Pin 7  (GPIO 4) [parallel]
+│   GND  → Pin 9  (GND)
+│
+│ Sensor 5 (Transmission Temperature):
+│   VCC  → Pin 1  (3.3V)
+│   DATA → Pin 7  (GPIO 4) [parallel]
+│   GND  → Pin 9  (GND)
+│
+│ NOTE: All DS18B20 sensors share the same data line
+│       4.7kΩ pull-up resistor between DATA and VCC
+│
+│
+│ ELM327 OBD-II ADAPTER (Bluetooth)
+├─────────────────────────────────────────────
+│ Connection: Bluetooth SPP (Serial Port Profile)
+│ Device: /dev/rfcomm0
+│ Baud: 38400
+│
+│ Physical Connection:
+│   OBD-II Port → Pin 16 (12V Battery)
+│                 Pin 4, 5 (Ground)
+│                 Pin 6, 14 (CAN High/Low)
+│
+│ No direct Pi connection (wireless Bluetooth)
+│
+│
+│ POWER SUPPLY
+├─────────────────────────────────────────────
+│ Input:  12V DC (from vehicle)
+│ Output: 5V DC @ 3A minimum
+│ Type:   Buck converter (12V→5V)
+│
+│ 12V Source → Buck Converter → USB-C to Pi
+│
+│ Protection:
+│   - Inline fuse (5A) on 12V side
+│   - Reverse polarity protection
+│   - Voltage regulator with heatsink
+│
+│
+┌──────────────────────────────────────────────
+│ WIRING NOTES:
+├──────────────────────────────────────────────
+│
+│ 1. POWER
+│    - Use 18-20 AWG wire for power connections
+│    - Keep power wires short (<1 meter)
+│    - Add ferrite beads on power lines near Pi
+│    - Use shielded USB-C cable for power
+│
+│ 2. I2C (MPU6050)
+│    - Use twisted pair for SCL/SDA
+│    - Keep wire length <30cm for reliable I2C
+│    - 4.7kΩ pull-up resistors on SCL/SDA
+│
+│ 3. UART (GPS)
+│    - Use twisted pair for TX/RX
+│    - Disable serial console in /boot/config.txt
+│    - GPS antenna needs clear sky view
+│
+│ 4. 1-WIRE (DS18B20)
+│    - Single 4.7kΩ pull-up resistor on data line
+│    - Can daisy-chain up to 10+ sensors
+│    - Use shielded cable if length >1 meter
+│    - Each sensor has unique 64-bit ROM ID
+│
+│ 5. BLUETOOTH (ELM327)
+│    - Pair before first use
+│    - Bind to /dev/rfcomm0 using rfcomm bind
+│    - Keep adapter within 5 meters of Pi
+│
+│ 6. GROUNDING
+│    - Common ground for all sensors
+│    - Connect vehicle chassis ground to circuit ground
+│    - Use star grounding topology
+│
+│ 7. MOUNTING
+│    - Secure Pi in protective case
+│    - Mount sensors away from heat sources
+│    - Ensure GPS has clear sky view
+│    - Protect from water/moisture
+│
+│ 8. SAFETY
+│    - Fuse all power connections
+│    - Use automotive-grade wire and connectors
+│    - Secure all wiring to prevent interference
+│    - Test all connections before vehicle operation
+│    - Never tap into airbag or safety-critical circuits
+│
+└──────────────────────────────────────────────
+
+SENSOR SPECIFICATIONS:
+======================
+
+MPU6050:
+  - Operating Voltage: 3.3V
+  - Current: 3.9mA
+  - I2C Address: 0x68 (AD0=GND) or 0x69 (AD0=VCC)
+  - Gyro Range: ±250, ±500, ±1000, ±2000 °/s
+  - Accel Range: ±2, ±4, ±8, ±16 g
+
+NEO-6M:
+  - Operating Voltage: 3.3-5V
+  - Current: 45mA
+  - UART: 9600 baud default
+  - Update Rate: 1-10 Hz (5 Hz recommended)
+  - Position Accuracy: 2.5m CEP
+
+DS18B20:
+  - Operating Voltage: 3.0-5.5V
+  - Current: 1.5mA active
+  - Resolution: 9-12 bit (0.5°C - 0.0625°C)
+  - Range: -55°C to +125°C
+  - Accuracy: ±0.5°C (-10°C to +85°C)
+
+ELM327:
+  - Operating Voltage: 12V (from OBD port)
+  - Protocols: CAN, ISO 9141-2, ISO 14230-4
+  - Bluetooth: SPP profile
+  - Response Time: 50-100ms
+
+NOTE: This is a text representation.
+For actual deployment, convert to PNG/JPG diagram with color coding.

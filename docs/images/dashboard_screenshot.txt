@@ -1,0 +1,177 @@
+BMW M3 DATA ACQUISITION SYSTEM - WEB DASHBOARD
+===============================================
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  BMW M3 DAQ System                        [●] CONNECTED    00:15:23 │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │                    VEHICLE STATUS                            │  │
+│  ├──────────────────────────────────────────────────────────────┤  │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐        │  │
+│  │  │  SPEED  │  │   RPM   │  │  TEMP   │  │   GPS   │        │  │
+│  │  │   78    │  │  5,420  │  │   201   │  │  12/12  │        │  │
+│  │  │  mph    │  │   rpm   │  │   °F    │  │  sats   │        │  │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘        │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │                    PERFORMANCE GAUGES                        │  │
+│  ├──────────────────────────────────────────────────────────────┤  │
+│  │                                                              │  │
+│  │     ┌───────────────┐         ┌───────────────┐            │  │
+│  │     │  Throttle %   │         │   Boost PSI   │            │  │
+│  │     │               │         │               │            │  │
+│  │     │    ╭─────╮    │         │    ╭─────╮    │            │  │
+│  │     │   ╱  78%  ╲   │         │   ╱  12.5 ╲   │            │  │
+│  │     │  │         │  │         │  │         │  │            │  │
+│  │     │   ╲       ╱   │         │   ╲       ╱   │            │  │
+│  │     │    ╰─────╯    │         │    ╰─────╯    │            │  │
+│  │     └───────────────┘         └───────────────┘            │  │
+│  │                                                              │  │
+│  │     ┌───────────────┐         ┌───────────────┐            │  │
+│  │     │  Lateral G    │         │   Long G      │            │  │
+│  │     │               │         │               │            │  │
+│  │     │    ╭─────╮    │         │    ╭─────╮    │            │  │
+│  │     │   ╱  0.85 ╲   │         │   ╱ +0.42 ╲   │            │  │
+│  │     │  │         │  │         │  │         │  │            │  │
+│  │     │   ╲   g   ╱   │         │   ╲   g   ╱   │            │  │
+│  │     │    ╰─────╯    │         │    ╰─────╯    │            │  │
+│  │     └───────────────┘         └───────────────┘            │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │                    TEMPERATURE MONITORING                    │  │
+│  ├──────────────────────────────────────────────────────────────┤  │
+│  │  Oil:   201°F  [████████████████░░░░]  ⚠ Warning            │  │
+│  │  Water: 195°F  [████████████████░░░░]  ✓ Normal             │  │
+│  │  Intake: 92°F  [████████░░░░░░░░░░░░]  ✓ Normal             │  │
+│  │  Diff:  178°F  [██████████████░░░░░░]  ✓ Normal             │  │
+│  │  Trans: 201°F  [████████████████░░░░]  ⚠ Warning            │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │                    LIVE DATA STREAM                          │  │
+│  ├──────────────────────────────────────────────────────────────┤  │
+│  │  Time: 00:15:23  │  Lat: 35.0123  │  Lon: -118.9876        │  │
+│  │  Gear: 3rd       │  Fuel: 87%     │  Voltage: 13.8V        │  │
+│  │  MAF: 45.2 g/s   │  O2: 14.7 AFR  │  Timing: 18° BTDC      │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │                    CURRENT LAP                               │  │
+│  ├──────────────────────────────────────────────────────────────┤  │
+│  │  Lap: 4         Current: 01:32.45      Best: 01:28.73       │  │
+│  │  Sector 1: 00:28.34  │  Sector 2: 00:35.21  │  Sector 3: -- │  │
+│  │                                                              │  │
+│  │  Track Map:                                                  │  │
+│  │    ╭─────START/FINISH─────╮                                 │  │
+│  │    │                      │                                 │  │
+│  │    │    ╭────────╮       │                                 │  │
+│  │    │    │        │       │     [●] Current Position        │  │
+│  │    │    │    ╭───╯       │                                 │  │
+│  │    │    │    │           │                                 │  │
+│  │    ╰────╯    ╰───────────╯                                 │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │                    SESSION CONTROLS                          │  │
+│  ├──────────────────────────────────────────────────────────────┤  │
+│  │  [■ Stop Recording]  [⬇ Export Data]  [⚙ Settings]         │  │
+│  │                                                              │  │
+│  │  Session: session_20251214_143022                           │  │
+│  │  Samples: 45,000  │  Size: 8.5 MB  │  Errors: 0            │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+├─────────────────────────────────────────────────────────────────────┤
+│  Status: Recording │ Update Rate: 10 Hz │ Sampling: 50 Hz          │
+└─────────────────────────────────────────────────────────────────────┘
+
+
+DASHBOARD FEATURES:
+===================
+
+1. REAL-TIME UPDATES
+   - WebSocket connection for live data streaming
+   - 10 Hz update rate for smooth visualization
+   - Connection status indicator (green = connected)
+   - Auto-reconnect on connection loss
+
+2. VEHICLE STATUS CARDS
+   - Speed (mph or km/h)
+   - Engine RPM
+   - Coolant temperature
+   - GPS satellite count and fix status
+
+3. PERFORMANCE GAUGES
+   - Throttle position (0-100%)
+   - Boost pressure (if turbocharged)
+   - Lateral G-force (cornering)
+   - Longitudinal G-force (acceleration/braking)
+
+4. TEMPERATURE MONITORING
+   - Oil temperature with warning thresholds
+   - Coolant temperature
+   - Intake air temperature
+   - Differential temperature
+   - Transmission temperature
+   - Color-coded bars (green=ok, yellow=warning, red=critical)
+
+5. LIVE DATA STREAM
+   - Current lap time and session duration
+   - GPS coordinates
+   - Current gear
+   - Fuel level
+   - Battery voltage
+   - MAF (Mass Air Flow)
+   - O2 sensor / AFR (Air-Fuel Ratio)
+   - Ignition timing
+
+6. LAP TIMING
+   - Current lap time (live)
+   - Best lap time
+   - Sector times (if configured)
+   - Lap counter
+   - Visual track map with current position
+
+7. SESSION CONTROLS
+   - Stop/Start recording
+   - Export current session data
+   - Access settings and configuration
+   - View session statistics
+
+TECHNICAL DETAILS:
+==================
+
+Backend:
+  - Flask web server
+  - SocketIO for WebSocket communication
+  - JSON data serialization
+  - Threading for concurrent data collection
+
+Frontend:
+  - Responsive HTML5/CSS3 design
+  - Vanilla JavaScript (no framework dependencies)
+  - Real-time chart updates
+  - Mobile-optimized layout
+
+Styling:
+  - BMW M colors (#00a3ff blue accents)
+  - Dark theme for track use (reduces glare)
+  - Large, readable fonts
+  - Touch-friendly buttons
+
+Accessibility:
+  - Works on any device (phone, tablet, laptop)
+  - Landscape and portrait modes
+  - Works over Wi-Fi or hotspot
+  - Low bandwidth usage (<1 MB per minute)
+
+Connection:
+  - Access via http://[PI_IP_ADDRESS]:5000
+  - No authentication (local network only)
+  - Auto-discovery via mDNS (bmw-daq.local)
+
+NOTE: This is a text representation.
+For actual deployment, this would be a live web dashboard
+accessible via browser on any device connected to the Pi.

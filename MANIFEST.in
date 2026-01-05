@@ -1,0 +1,37 @@
+# Include documentation
+include README.md
+include LICENSE
+include CHANGELOG.md
+include CONTRIBUTING.md
+include QUICKSTART.md
+include PROJECT_SUMMARY.md
+
+# Include requirements
+include requirements.txt
+include pytest.ini
+
+# Include configuration files
+recursive-include config *.json
+
+# Include dashboard templates and static files
+recursive-include src/dashboard/templates *.html
+recursive-include src/dashboard/static *.css *.js
+
+# Include documentation images
+recursive-include docs *.md *.png *.jpg
+
+# Include scripts
+recursive-include scripts *.sh *.py
+
+# Include test files
+recursive-include tests *.py
+
+# Exclude compiled Python files
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude *.so
+global-exclude .DS_Store
+
+# Exclude data and logs
+exclude data/sessions/*
+exclude logs/*.log

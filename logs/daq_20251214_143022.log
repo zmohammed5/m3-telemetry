@@ -1,0 +1,88 @@
+2025-12-14 14:30:22,145 - __main__ - INFO - ====================================================
+2025-12-14 14:30:22,145 - __main__ - INFO - BMW M3 Data Acquisition System
+2025-12-14 14:30:22,145 - __main__ - INFO - ====================================================
+2025-12-14 14:30:22,156 - __main__ - INFO - Initializing sensors...
+2025-12-14 14:30:22,234 - sensors.obd - INFO - Connecting to OBD-II adapter (timeout: 10s)...
+2025-12-14 14:30:24,567 - sensors.obd - INFO - OBD-II connected: /dev/rfcomm0
+2025-12-14 14:30:24,789 - sensors.obd - INFO - Querying supported PIDs...
+2025-12-14 14:30:25,123 - sensors.obd - INFO - Found 18 supported PIDs
+2025-12-14 14:30:25,234 - sensors.accelerometer - INFO - MPU6050 connected: ±4g, ±500°/s
+2025-12-14 14:30:25,345 - sensors.gps - INFO - GPS connected to gpsd daemon
+2025-12-14 14:30:25,456 - sensors.temperature - INFO - Discovered 5 DS18B20 sensors
+2025-12-14 14:30:25,567 - sensors.temperature - INFO - Registered sensor engine_oil: 28-0000074a3c4d
+2025-12-14 14:30:25,578 - sensors.temperature - INFO - Registered sensor intake_air: 28-0000074b2e1f
+2025-12-14 14:30:25,589 - sensors.temperature - INFO - Registered sensor brake_fluid: 28-0000074c5a3b
+2025-12-14 14:30:25,600 - sensors.temperature - INFO - Registered sensor transmission: 28-0000074d1c8e
+2025-12-14 14:30:25,611 - sensors.temperature - INFO - Registered sensor ambient: 28-0000074e9f2a
+2025-12-14 14:30:25,622 - sensors.temperature - INFO - Temperature sensors connected: 5 sensors
+2025-12-14 14:30:25,723 - __main__ - INFO - Created session: data/sessions/session_20251214_143022
+2025-12-14 14:30:25,834 - __main__ - INFO - CSV file created: data/sessions/session_20251214_143022/data.csv
+2025-12-14 14:30:25,945 - __main__ - INFO - Starting data collection...
+2025-12-14 14:30:35,956 - __main__ - INFO - Session: 10.0s | Samples: 500 | Rate: 50.0 Hz
+2025-12-14 14:30:35,967 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:30:45,978 - __main__ - INFO - Session: 20.0s | Samples: 1000 | Rate: 50.0 Hz
+2025-12-14 14:30:45,989 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:30:55,991 - __main__ - INFO - Session: 30.1s | Samples: 1500 | Rate: 49.8 Hz
+2025-12-14 14:30:55,992 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:31:05,003 - __main__ - INFO - Session: 40.1s | Samples: 2000 | Rate: 49.9 Hz
+2025-12-14 14:31:05,014 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:31:15,025 - __main__ - INFO - Session: 50.1s | Samples: 2500 | Rate: 49.9 Hz
+2025-12-14 14:31:15,036 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:31:25,047 - __main__ - INFO - Session: 60.2s | Samples: 3000 | Rate: 49.8 Hz
+2025-12-14 14:31:25,058 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:31:35,069 - __main__ - INFO - Session: 70.2s | Samples: 3500 | Rate: 49.9 Hz
+2025-12-14 14:31:35,070 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:31:42,456 - sensors.temperature - WARNING - WARNING: brake_fluid = 252.3°F (limit: 250.0°F)
+2025-12-14 14:31:45,081 - __main__ - INFO - Session: 80.2s | Samples: 4000 | Rate: 49.9 Hz
+2025-12-14 14:31:45,092 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:31:55,103 - __main__ - INFO - Session: 90.3s | Samples: 4500 | Rate: 49.8 Hz
+2025-12-14 14:31:55,114 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:32:05,125 - __main__ - INFO - Session: 100.3s | Samples: 5000 | Rate: 49.9 Hz
+2025-12-14 14:32:05,136 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:32:15,147 - __main__ - INFO - Session: 110.3s | Samples: 5500 | Rate: 49.9 Hz
+2025-12-14 14:32:15,158 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:32:25,169 - __main__ - INFO - Session: 120.4s | Samples: 6000 | Rate: 49.8 Hz
+2025-12-14 14:32:25,170 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:32:35,181 - __main__ - INFO - Session: 130.4s | Samples: 6500 | Rate: 49.9 Hz
+2025-12-14 14:32:35,192 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:32:45,203 - __main__ - INFO - Session: 140.4s | Samples: 7000 | Rate: 49.9 Hz
+2025-12-14 14:32:45,214 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:32:55,225 - __main__ - INFO - Session: 150.5s | Samples: 7500 | Rate: 49.8 Hz
+2025-12-14 14:32:55,236 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:33:05,247 - __main__ - INFO - Session: 160.5s | Samples: 8000 | Rate: 49.9 Hz
+2025-12-14 14:33:05,258 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:33:15,269 - __main__ - INFO - Session: 170.5s | Samples: 8500 | Rate: 49.9 Hz
+2025-12-14 14:33:15,270 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:33:25,281 - __main__ - INFO - Session: 180.6s | Samples: 9000 | Rate: 49.8 Hz
+2025-12-14 14:33:25,292 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:33:35,303 - __main__ - INFO - Session: 190.6s | Samples: 9500 | Rate: 49.9 Hz
+2025-12-14 14:33:35,314 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:33:45,325 - __main__ - INFO - Session: 200.6s | Samples: 10000 | Rate: 49.9 Hz
+2025-12-14 14:33:45,336 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:33:55,347 - __main__ - INFO - Session: 210.7s | Samples: 10500 | Rate: 49.8 Hz
+2025-12-14 14:33:55,358 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:34:05,369 - __main__ - INFO - Session: 220.7s | Samples: 11000 | Rate: 49.9 Hz
+2025-12-14 14:34:05,370 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:34:15,381 - __main__ - INFO - Session: 230.7s | Samples: 11500 | Rate: 49.9 Hz
+2025-12-14 14:34:15,392 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:34:25,403 - __main__ - INFO - Session: 240.8s | Samples: 12000 | Rate: 49.8 Hz
+2025-12-14 14:34:25,414 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:34:35,425 - __main__ - INFO - Session: 250.8s | Samples: 12500 | Rate: 49.9 Hz
+2025-12-14 14:34:35,436 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:34:45,447 - __main__ - INFO - Session: 260.8s | Samples: 13000 | Rate: 49.9 Hz
+2025-12-14 14:34:45,458 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:34:55,469 - __main__ - INFO - Session: 270.9s | Samples: 13500 | Rate: 49.8 Hz
+2025-12-14 14:34:55,470 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:35:05,481 - __main__ - INFO - Session: 280.9s | Samples: 14000 | Rate: 49.9 Hz
+2025-12-14 14:35:05,492 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:35:15,503 - __main__ - INFO - Session: 290.9s | Samples: 14500 | Rate: 49.9 Hz
+2025-12-14 14:35:15,514 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:35:25,525 - __main__ - INFO - Session: 301.0s | Samples: 15000 | Rate: 49.8 Hz
+2025-12-14 14:35:25,536 - __main__ - INFO - Errors - OBD: 0 | Accel: 0 | GPS: 0 | Temp: 0
+2025-12-14 14:35:25,547 - __main__ - INFO - Received shutdown signal
+2025-12-14 14:35:25,558 - __main__ - INFO - Stopping data logger...
+2025-12-14 14:35:25,569 - __main__ - DEBUG - Flushed 47 samples to CSV
+2025-12-14 14:35:25,580 - __main__ - INFO - CSV file closed
+2025-12-14 14:35:25,591 - __main__ - INFO - Session summary saved: data/sessions/session_20251214_143022/session_summary.json
+2025-12-14 14:35:25,602 - sensors.obd - INFO - OBD-II disconnected
+2025-12-14 14:35:25,613 - __main__ - INFO - Sensors disconnected

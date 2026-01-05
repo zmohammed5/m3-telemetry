@@ -1,0 +1,89 @@
+BMW M3 DATA ACQUISITION SYSTEM - SYSTEM OVERVIEW
+================================================
+
+┌─────────────────────────────────────────────────────────────────┐
+│                      PHYSICAL LAYER (Hardware)                   │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐       │
+│  │  OBD-II  │  │   GPS    │  │  Accel   │  │   Temp   │       │
+│  │ ELM327   │  │ NEO-6M   │  │ MPU6050  │  │ DS18B20  │       │
+│  │Bluetooth │  │  UART    │  │   I2C    │  │  1-Wire  │       │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘       │
+│       │             │             │             │               │
+│       └─────────────┴─────────────┴─────────────┘               │
+│                           │                                     │
+│                  ┌────────▼────────┐                            │
+│                  │  Raspberry Pi 4  │                            │
+│                  │    (4GB RAM)     │                            │
+│                  └────────┬────────┘                            │
+│                           │                                     │
+└───────────────────────────┼─────────────────────────────────────┘
+                            │
+┌───────────────────────────┼─────────────────────────────────────┐
+│                    SOFTWARE LAYER                                │
+├───────────────────────────┼─────────────────────────────────────┤
+│                           │                                     │
+│  ┌────────────────────────▼───────────────────────┐            │
+│  │         Data Acquisition Layer                  │            │
+│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐       │            │
+│  │  │ OBD Mgr  │ │ GPS Mgr  │ │Sensor Mgr│       │            │
+│  │  └────┬─────┘ └────┬─────┘ └────┬─────┘       │            │
+│  │       └────────────┬─────────────┘             │            │
+│  │                    │                           │            │
+│  │         ┌──────────▼──────────┐                │            │
+│  │         │  Main Controller    │ <- 50Hz Loop   │            │
+│  │         │   (Threading)       │                │            │
+│  │         └──────────┬──────────┘                │            │
+│  └────────────────────┼───────────────────────────┘            │
+│                       │                                        │
+│         ┌─────────────┼─────────────┐                         │
+│         │             │             │                         │
+│  ┌──────▼──────┐ ┌───▼────┐ ┌─────▼──────┐                  │
+│  │   Logger    │ │Dashboard│ │  Analysis  │                  │
+│  │  (Buffered  │ │ (Flask/ │ │  (Pandas/  │                  │
+│  │    CSV)     │ │SocketIO)│ │Matplotlib) │                  │
+│  └──────┬──────┘ └───┬────┘ └─────┬──────┘                  │
+│         │            │            │                          │
+└─────────┼────────────┼────────────┼──────────────────────────┘
+          │            │            │
+┌─────────┼────────────┼────────────┼──────────────────────────┐
+│                   STORAGE LAYER                               │
+├─────────┼────────────┼────────────┼──────────────────────────┤
+│         │            │            │                          │
+│  ┌──────▼──────┐     │     ┌─────▼──────┐                   │
+│  │  data/      │     │     │  Exports   │                   │
+│  │  sessions/  │     │     │  - Excel   │                   │
+│  │  - CSV      │     │     │  - JSON    │                   │
+│  │  - Summary  │     │     │  - KML     │                   │
+│  │  - Plots    │     │     │  - Plots   │                   │
+│  └─────────────┘     │     └────────────┘                   │
+│                      │                                       │
+│               ┌──────▼──────┐                                │
+│               │ Web Browser │                                │
+│               │ (Dashboard) │                                │
+│               │   :5000     │                                │
+│               └─────────────┘                                │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+
+DATA FLOW:
+==========
+1. Sensors → Raspberry Pi (Hardware interfaces)
+2. Sensor Managers → Main Controller (50 Hz sampling)
+3. Main Controller → Logger (Buffered writes to CSV)
+4. Main Controller → Dashboard (WebSocket real-time updates)
+5. Logged Data → Analysis Tools (Post-session processing)
+6. Analysis → Visualizations & Reports (Matplotlib plots)
+7. Dashboard → User Browser (Real-time monitoring)
+
+PERFORMANCE:
+============
+- Sampling Rate: 50 Hz sustained
+- Sensor-to-Log Latency: <20ms
+- Dashboard Update Rate: 10 Hz
+- File Size: ~2-5 MB per 5 minutes
+- CPU Usage: ~15% on Raspberry Pi 4
+
+NOTE: This is a text representation.
+For actual deployment, convert to PNG/JPG diagram.
